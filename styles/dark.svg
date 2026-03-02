@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 210">
+  <defs>
+    <filter id="neon">
+      <feGaussianBlur stdDeviation="2" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <pattern id="dark-grid" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#1B2838" stroke-width="0.5"/>
+    </pattern>
+  </defs>
+  <!-- 深色背景 -->
+  <rect width="400" height="210" fill="#0D1117"/>
+  <rect width="400" height="210" fill="url(#dark-grid)"/>
+  <!-- 终端窗口 -->
+  <rect x="25" y="20" width="200" height="95" rx="8" fill="#161B22" stroke="#30363D" stroke-width="1"/>
+  <circle cx="40" cy="32" r="4" fill="#FF5F57"/>
+  <circle cx="53" cy="32" r="4" fill="#FEBC2E"/>
+  <circle cx="66" cy="32" r="4" fill="#28C840"/>
+  <text x="35" y="55" font-size="10" fill="#00FF41" font-family="'Consolas', 'Courier New', monospace">$ openclaw gateway</text>
+  <text x="35" y="70" font-size="10" fill="#8B949E" font-family="'Consolas', monospace">✓ Server running</text>
+  <text x="35" y="85" font-size="10" fill="#00FF41" font-family="'Consolas', monospace">$ █</text>
+  <!-- 霓虹边框卡片 -->
+  <rect x="250" y="25" width="120" height="85" rx="8" fill="#161B22" stroke="#00FF41" stroke-width="1.5" filter="url(#neon)"/>
+  <text x="265" y="50" font-size="11" fill="#00FF41" font-family="'Consolas', monospace" filter="url(#neon)">&lt;neon/&gt;</text>
+  <rect x="265" y="60" width="80" height="4" rx="2" fill="#00FF41" opacity="0.3"/>
+  <rect x="265" y="70" width="60" height="4" rx="2" fill="#00FF41" opacity="0.2"/>
+  <circle cx="310" cy="90" r="8" fill="none" stroke="#BD93F9" stroke-width="1.5" filter="url(#neon)"/>
+  <!-- 配色 -->
+  <rect x="25" y="135" width="20" height="12" rx="2" fill="#0D1117" stroke="#30363D" stroke-width="1"/>
+  <rect x="50" y="135" width="20" height="12" rx="2" fill="#00FF41"/>
+  <rect x="75" y="135" width="20" height="12" rx="2" fill="#BD93F9"/>
+  <rect x="100" y="135" width="20" height="12" rx="2" fill="#FF5F57"/>
+  <rect x="125" y="135" width="20" height="12" rx="2" fill="#8B949E"/>
+  <!-- 标题 -->
+  <text x="200" y="178" text-anchor="middle" font-size="22" fill="#00FF41" font-family="'Consolas', monospace" filter="url(#neon)">Dark / 暗色极客</text>
+  <text x="200" y="198" text-anchor="middle" font-size="11" fill="#8B949E" font-family="'Consolas', monospace">开发者工具 · CLI · DevOps</text>
+</svg>

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 210">
+  <defs>
+    <style>
+      .min-title { font-family: 'Inter', 'Helvetica Neue', sans-serif; }
+      .min-body  { font-family: 'Inter', 'Helvetica Neue', sans-serif; }
+    </style>
+  </defs>
+  <!-- 纯白背景，大量留白 -->
+  <rect width="400" height="210" fill="#FFFFFF"/>
+  <!-- 极细线条 -->
+  <line x1="40" y1="50" x2="200" y2="50" stroke="#000000" stroke-width="0.5"/>
+  <line x1="40" y1="90" x2="160" y2="90" stroke="#E0E0E0" stroke-width="0.5"/>
+  <line x1="40" y1="105" x2="140" y2="105" stroke="#E0E0E0" stroke-width="0.5"/>
+  <!-- 一个强调色圆点 -->
+  <circle cx="350" cy="50" r="20" fill="#FF4444"/>
+  <!-- 小号文字 -->
+  <text x="40" y="45" font-size="9" fill="#999999" class="min-body" letter-spacing="2">COVER DESIGN</text>
+  <text x="40" y="75" font-size="14" fill="#000000" class="min-title" font-weight="300">Less is more.</text>
+  <!-- 最小化图形 -->
+  <rect x="250" y="80" width="40" height="40" fill="none" stroke="#000000" stroke-width="0.5"/>
+  <line x1="250" y1="80" x2="290" y2="120" stroke="#000000" stroke-width="0.5"/>
+  <!-- 配色：黑白 + 一个强调色 -->
+  <rect x="40" y="140" width="12" height="12" fill="#000000"/>
+  <rect x="58" y="140" width="12" height="12" fill="#FFFFFF" stroke="#E0E0E0" stroke-width="0.5"/>
+  <rect x="76" y="140" width="12" height="12" fill="#999999"/>
+  <rect x="94" y="140" width="12" height="12" fill="#FF4444"/>
+  <rect x="112" y="140" width="12" height="12" fill="#E0E0E0"/>
+  <!-- 标题 -->
+  <text x="200" y="178" text-anchor="middle" font-size="20" fill="#000000" class="min-title" font-weight="300">Minimal / 极简留白</text>
+  <text x="200" y="196" text-anchor="middle" font-size="10" fill="#999999" class="min-body" letter-spacing="1">设计类 · 高端品牌 · 作品集</text>
+</svg>

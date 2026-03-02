@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 210">
+  <defs>
+    <pattern id="bp-grid" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#1565C0" stroke-width="0.3" opacity="0.5"/>
+    </pattern>
+    <pattern id="bp-grid-major" width="100" height="100" patternUnits="userSpaceOnUse">
+      <path d="M 100 0 L 0 0 0 100" fill="none" stroke="#1565C0" stroke-width="0.6" opacity="0.4"/>
+    </pattern>
+  </defs>
+  <!-- 蓝底 -->
+  <rect width="400" height="210" fill="#0A1929"/>
+  <rect width="400" height="210" fill="url(#bp-grid)"/>
+  <rect width="400" height="210" fill="url(#bp-grid-major)"/>
+  <!-- 架构框 -->
+  <rect x="30" y="25" width="80" height="40" rx="2" fill="none" stroke="#FFFFFF" stroke-width="1"/>
+  <text x="70" y="50" text-anchor="middle" font-size="10" fill="#FFFFFF" font-family="'Consolas', monospace">Client</text>
+  <!-- 连线 + 标注 -->
+  <line x1="110" y1="45" x2="160" y2="45" stroke="#42A5F5" stroke-width="1" stroke-dasharray="4,3"/>
+  <text x="135" y="38" text-anchor="middle" font-size="8" fill="#42A5F5" font-family="'Consolas', monospace">HTTP</text>
+  <!-- 中间框 -->
+  <rect x="160" y="25" width="80" height="40" rx="2" fill="none" stroke="#FFFFFF" stroke-width="1"/>
+  <text x="200" y="50" text-anchor="middle" font-size="10" fill="#FFFFFF" font-family="'Consolas', monospace">Gateway</text>
+  <!-- 连线 -->
+  <line x1="240" y1="45" x2="290" y2="45" stroke="#42A5F5" stroke-width="1" stroke-dasharray="4,3"/>
+  <text x="265" y="38" text-anchor="middle" font-size="8" fill="#42A5F5" font-family="'Consolas', monospace">gRPC</text>
+  <!-- 右侧框 -->
+  <rect x="290" y="25" width="80" height="40" rx="2" fill="none" stroke="#FFFFFF" stroke-width="1"/>
+  <text x="330" y="50" text-anchor="middle" font-size="10" fill="#FFFFFF" font-family="'Consolas', monospace">Model</text>
+  <!-- 下方数据库 -->
+  <line x1="200" y1="65" x2="200" y2="85" stroke="#42A5F5" stroke-width="1" stroke-dasharray="4,3"/>
+  <ellipse cx="200" cy="95" rx="35" ry="10" fill="none" stroke="#FFFFFF" stroke-width="1"/>
+  <text x="200" y="99" text-anchor="middle" font-size="9" fill="#FFFFFF" font-family="'Consolas', monospace">DB</text>
+  <!-- 尺寸标注线 -->
+  <line x1="30" y1="115" x2="370" y2="115" stroke="#42A5F5" stroke-width="0.5"/>
+  <line x1="30" y1="112" x2="30" y2="118" stroke="#42A5F5" stroke-width="0.5"/>
+  <line x1="370" y1="112" x2="370" y2="118" stroke="#42A5F5" stroke-width="0.5"/>
+  <text x="200" y="125" text-anchor="middle" font-size="8" fill="#42A5F5" font-family="'Consolas', monospace">1200 × 630</text>
+  <!-- 配色 -->
+  <rect x="30" y="140" width="16" height="10" rx="1" fill="#0A1929" stroke="#1565C0" stroke-width="0.5"/>
+  <rect x="52" y="140" width="16" height="10" rx="1" fill="#FFFFFF"/>
+  <rect x="74" y="140" width="16" height="10" rx="1" fill="#42A5F5"/>
+  <rect x="96" y="140" width="16" height="10" rx="1" fill="#1565C0"/>
+  <!-- 标题 -->
+  <text x="200" y="175" text-anchor="middle" font-size="20" fill="#FFFFFF" font-family="'Consolas', 'Courier New', monospace">Blueprint / 蓝图技术</text>
+  <text x="200" y="195" text-anchor="middle" font-size="10" fill="#42A5F5" font-family="'Consolas', monospace">架构图 · 技术方案 · 系统设计</text>
+</svg>
