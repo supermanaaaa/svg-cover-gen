@@ -1,4 +1,12 @@
 {
+  "name": "svg-cover-gen",
+  "version": "1.1.0",
+  "description": "SVG cover image generator with 6 visual styles and multi-format output (PNG/JPEG/WebP/AVIF)",
+  "bin": {
+    "svg-cover-gen": "./convert.js"
+  },
+  "keywords": ["svg", "cover", "image", "converter", "sharp", "blog"],
+  "license": "MIT",
   "dependencies": {
     "sharp": "^0.34.5"
   }

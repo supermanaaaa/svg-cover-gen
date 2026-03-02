@@ -1,3 +1,9 @@
+---
+name: svg-cover-gen
+description: "Generate SVG cover images for blog articles, product pages, and tech docs. Supports 6 visual styles (sketch, flat, gradient, dark, minimal, blueprint) and multi-format output (PNG/JPEG/WebP/AVIF). Use when user asks to: generate cover image, 生成封面图, 做一张博客封面, create blog cover, make article thumbnail."
+allowed-tools: Bash(node *), Bash(npm *), Read, Write
+---
+
 # SVG Cover Generator
 
 ## 用途
@@ -240,6 +246,80 @@ font-family="'Consolas', 'Courier New', monospace"
 
 ---
 
+## 交互流程
+
+当用户请求生成封面图时，按以下策略处理：
+
+### 风格选择
+
+- **用户指定了风格** → 直接使用
+- **用户没指定风格** → 根据内容自动推荐一种，并告知用户："根据文章内容，推荐使用 `xxx` 风格，是否确认？"
+- **用户给了模糊描述**（如"科技感""酷一点"）→ 映射到最接近的风格：
+  - 科技感/极客/酷 → `dark`
+  - 简洁/高级/大气 → `minimal`
+  - 炫彩/活泼/营销 → `gradient`
+  - 手绘/轻松/教程 → `sketch`
+  - 专业/正式/文档 → `flat`
+  - 架构/方案/蓝图 → `blueprint`
+
+### 内容获取
+
+- **用户提供了文章路径** → 自动阅读文章，提取关键元素
+- **用户只给了标题** → 基于标题生成，但主动询问："需要我阅读文章全文来提取更多视觉元素吗？"
+- **用户给了详细描述** → 直接按描述设计
+
+### 输出位置
+
+- **文章场景** → 输出到文章同目录，文件名 `cover.svg` + 对应格式文件
+- **用户指定了路径** → 使用指定路径
+- **无上下文** → 输出到当前工作目录
+
+### 输出格式
+
+- 默认同时生成 SVG（源文件）+ PNG（通用兼容）
+- 如果用户明确指定格式，按指定格式输出
+- 博客场景建议提醒用户可用 `--all-formats` 一次生成多格式
+
+---
+
+## 尺寸适配
+
+### 常见平台尺寸
+
+| 平台 | 比例 | 推荐尺寸 | viewBox |
+|------|------|---------|---------|
+| Open Graph / 博客 | ~1.91:1 | 1200×630 | `0 0 1200 630` |
+| Twitter 卡片 | 2:1 | 1200×600 | `0 0 1200 600` |
+| 方形缩略图 | 1:1 | 800×800 | `0 0 800 800` |
+
+### 比例切换调整策略
+
+从默认 1200×630 调整到其他比例时：
+
+- **1200×600 (Twitter)** — 高度减少 30px，微调垂直间距即可，布局基本不变
+- **800×800 (方形)** — 需要重排布局：
+  - 主体插图区和标题区改为上下等分（各约 400px 高）
+  - 横向元素改为纵向排列或网格排列
+  - 标题字号保持 >= 28px，但可减少副标题/描述文字
+
+### 缩放规则（预览 → 生产尺寸）
+
+`styles/` 目录下的模板是 400×210 预览尺寸。生成 1200×630 生产尺寸时，按以下倍率缩放：
+
+| 属性 | 倍率 | 示例 |
+|------|------|------|
+| 字号 (font-size) | ×3 | 预览 12px → 生产 36px |
+| 间距 (margin/padding) | ×3 | 预览 10px → 生产 30px |
+| 线宽 (stroke-width) | ×2.5 | 预览 1px → 生产 2.5px |
+| 圆角 (rx/ry) | ×3 | 预览 6px → 生产 18px |
+| 滤镜 scale/stdDeviation | ×1.5 | 预览 1.5 → 生产 2.25 |
+| 图标/图形尺寸 | ×3 | 预览 25r → 生产 75r |
+| pattern 网格 | ×2 | 预览 20px → 生产 40px |
+
+标题字号在生产尺寸下不低于 28px，正文/标签不低于 14px。
+
+---
+
 ## 生成流程
 
 ### 1. 分析文章内容
@@ -279,15 +359,27 @@ node convert.js cover.svg
 node convert.js cover.svg cover.webp
 node convert.js cover.svg --format jpeg
 
+# 一键输出所有格式
+node convert.js cover.svg --all-formats
+# -> cover.png + cover.jpeg + cover.webp + cover.avif
+
+# 指定输出目录
+node convert.js cover.svg --output-dir ./dist
+
+# 只指定宽度，高度自动按比例计算
+node convert.js cover.svg --width 800
+
 # 批量转换
 node convert.js --dir articles/01-why-openclaw/
 node convert.js --dir articles/ --format webp
-
-# 自定义尺寸和质量
-node convert.js cover.svg --width 800 --height 420 --quality 90
+node convert.js --dir articles/ --all-formats --output-dir ./dist
 ```
 
-详细用法见 convert.js 头部注释。
+详细用法见 convert.js 头部注释。也可全局安装后直接用 `svg-cover-gen` 命令：
+```bash
+npm install -g .
+svg-cover-gen cover.svg --all-formats
+```
 
 ## 格式选择建议
 
