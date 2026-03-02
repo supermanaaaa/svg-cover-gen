@@ -1,0 +1,44 @@
+{
+  "style": "dark",
+  "watermark": "OpenClaw",
+  "slides": [
+    {
+      "type": "cover",
+      "data": {
+        "title": "3 步搭建你的 AI 智能体",
+        "subtitle": "从零到一，手把手教你用 OpenClaw",
+        "tags": ["教程", "AI", "实战"]
+      }
+    },
+    {
+      "type": "steps",
+      "data": {
+        "title": "搭建流程",
+        "steps": [
+          { "title": "安装 OpenClaw", "desc": "一行命令安装，支持 Windows/macOS/Linux" },
+          { "title": "配置 AI 模型", "desc": "接入 GPT-4、Claude、MiniMax 等主流模型" },
+          { "title": "连接消息渠道", "desc": "飞书、微信、小艺，多端同步在线" }
+        ]
+      }
+    },
+    {
+      "type": "checklist",
+      "data": {
+        "title": "必备清单",
+        "items": [
+          { "text": "Node.js 22+ 运行环境" },
+          { "text": "至少一个 AI 模型 API Key" },
+          { "text": "OpenClaw 最新版" },
+          { "text": "一台能联网的电脑" }
+        ]
+      }
+    },
+    {
+      "type": "quote",
+      "data": {
+        "text": "关注我，获取更多 AI 智能体实战教程",
+        "attribution": "@OpenClaw"
+      }
+    }
+  ]
+}

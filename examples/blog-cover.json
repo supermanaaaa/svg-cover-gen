@@ -1,0 +1,10 @@
+{
+  "title": "为什么要给小艺接入 OpenClaw",
+  "subtitle": "多模型路由 × 工具调用 × 全平台接入",
+  "tags": ["AI", "鸿蒙", "OpenClaw"],
+  "elements": [
+    { "icon": "🤖", "label": "小艺助手" },
+    { "icon": "🔀", "label": "模型路由" },
+    { "icon": "🔧", "label": "工具调用" }
+  ]
+}

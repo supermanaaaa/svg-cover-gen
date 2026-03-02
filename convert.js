@@ -2,6 +2,7 @@
 
 /**
  * Content to Image — SVG to multi-format image converter.
+ * Thin CLI shell over lib/converter.js. Fully backward-compatible.
  *
  * Usage:
  *   node convert.js <input.svg> [output]       # single file
@@ -15,6 +16,9 @@
  *   --height      Output height       (default: from SVG viewBox, fallback 630)
  *   --density     SVG render density  (default: 150)
  *   --quality     Output quality 1-100 (default: per-format optimal)
+ *   --watermark   <text>              Add text watermark (corner)
+ *   --watermark-bar <text>            Add brand bar at bottom
+ *   --watermark-position              tl|tr|bl|br (default: br)
  *
  * Examples:
  *   node convert.js cover.svg                          # -> cover.png
@@ -23,156 +27,19 @@
  *   node convert.js cover.svg --all-formats            # -> cover.png + .jpeg + .webp + .avif
  *   node convert.js cover.svg --output-dir ./dist      # -> ./dist/cover.png
  *   node convert.js cover.svg --width 800              # height auto-calculated to keep ratio
+ *   node convert.js cover.svg --watermark "OpenClaw"   # -> cover.png with watermark
  *   node convert.js --dir ./articles --format webp     # batch -> webp
  */
 
-const sharp = require('sharp');
 const fs = require('fs');
 const path = require('path');
-
-const SUPPORTED_FORMATS = ['png', 'jpeg', 'webp', 'avif'];
-
-const DEFAULT_QUALITY = {
-  png: undefined,   // lossless, no quality setting
-  jpeg: 85,
-  webp: 80,
-  avif: 50,
-};
-
-const FORMAT_EXTENSIONS = {
-  png: '.png',
-  jpeg: '.jpeg',
-  webp: '.webp',
-  avif: '.avif',
-};
-
-// Map common extensions to format names
-const EXT_TO_FORMAT = {
-  '.png': 'png',
-  '.jpg': 'jpeg',
-  '.jpeg': 'jpeg',
-  '.webp': 'webp',
-  '.avif': 'avif',
-};
-
-/**
- * Parse viewBox from SVG content to get default dimensions.
- */
-function parseViewBox(svgBuffer) {
-  const svgStr = svgBuffer.toString('utf8', 0, Math.min(svgBuffer.length, 2048));
-  const match = svgStr.match(/viewBox\s*=\s*["']([^"']+)["']/);
-  if (match) {
-    const parts = match[1].trim().split(/[\s,]+/).map(Number);
-    if (parts.length === 4 && parts[2] > 0 && parts[3] > 0) {
-      return { width: parts[2], height: parts[3] };
-    }
-  }
-  return null;
-}
-
-/**
- * Detect format from output file extension.
- */
-function detectFormat(outputPath) {
-  const ext = path.extname(outputPath).toLowerCase();
-  return EXT_TO_FORMAT[ext] || null;
-}
-
-/**
- * Resolve output dimensions, preserving aspect ratio when only one is specified.
- */
-function resolveDimensions(opts, viewBox) {
-  let width = opts.width;
-  let height = opts.height;
-
-  if (!opts.widthExplicit && !opts.heightExplicit) {
-    // Neither specified — use viewBox or defaults
-    if (viewBox) {
-      width = viewBox.width;
-      height = viewBox.height;
-    }
-  } else if (opts.widthExplicit && !opts.heightExplicit) {
-    // Only width specified — calculate height from aspect ratio
-    const ratio = viewBox ? (viewBox.height / viewBox.width) : (630 / 1200);
-    height = Math.round(width * ratio);
-  } else if (!opts.widthExplicit && opts.heightExplicit) {
-    // Only height specified — calculate width from aspect ratio
-    const ratio = viewBox ? (viewBox.width / viewBox.height) : (1200 / 630);
-    width = Math.round(height * ratio);
-  }
-  // Both explicit — use as-is
-
-  return { width, height };
-}
-
-/**
- * Convert a single SVG to the target format.
- */
-async function convertOne(svgPath, outputPath, opts) {
-  if (!fs.existsSync(svgPath)) {
-    console.error(`Error: 文件不存在: ${svgPath}`);
-    process.exit(1);
-  }
-
-  const svg = fs.readFileSync(svgPath);
-  const viewBox = parseViewBox(svg);
-  const { width, height } = resolveDimensions(opts, viewBox);
-
-  let pipeline = sharp(svg, { density: opts.density }).resize(width, height);
-
-  const format = opts.format;
-  const quality = opts.quality || DEFAULT_QUALITY[format];
-
-  switch (format) {
-    case 'png':
-      pipeline = pipeline.png(quality ? { quality } : {});
-      break;
-    case 'jpeg':
-      pipeline = pipeline.jpeg({ quality, mozjpeg: true });
-      break;
-    case 'webp':
-      pipeline = pipeline.webp({ quality });
-      break;
-    case 'avif':
-      pipeline = pipeline.avif({ quality });
-      break;
-    default:
-      console.error(`Error: 不支持的格式 "${format}"，可选: ${SUPPORTED_FORMATS.join(', ')}`);
-      process.exit(1);
-  }
-
-  // Ensure output directory exists
-  const outDir = path.dirname(outputPath);
-  if (!fs.existsSync(outDir)) {
-    fs.mkdirSync(outDir, { recursive: true });
-  }
-
-  await pipeline.toFile(outputPath);
-
-  const stat = fs.statSync(outputPath);
-  const kb = (stat.size / 1024).toFixed(0);
-  console.log(`  ${path.basename(svgPath)} -> ${path.basename(outputPath)} [${format}] (${kb} KB)`);
-}
-
-/**
- * Convert a single SVG to all supported formats.
- */
-async function convertAllFormats(svgPath, outputDir, opts) {
-  if (!fs.existsSync(svgPath)) {
-    console.error(`Error: 文件不存在: ${svgPath}`);
-    process.exit(1);
-  }
-
-  const baseName = path.basename(svgPath, '.svg');
-  const dir = outputDir || path.dirname(svgPath);
-
-  console.log(`Converting to all formats...\n`);
-  for (const fmt of SUPPORTED_FORMATS) {
-    const outputPath = path.join(dir, baseName + FORMAT_EXTENSIONS[fmt]);
-    await convertOne(svgPath, outputPath, { ...opts, format: fmt });
-  }
-  console.log(`\nDone. 4 formats generated.`);
-}
+const {
+  SUPPORTED_FORMATS,
+  FORMAT_EXTENSIONS,
+  convertOne,
+  convertAllFormats,
+  detectFormat,
+} = require('./lib/converter');
 
 /**
  * Parse CLI arguments.
@@ -189,9 +56,11 @@ function parseArgs(argv) {
     heightExplicit: false,
     allFormats: false,
     outputDir: null,
+    watermark: null,
+    watermarkBar: null,
+    watermarkPosition: 'br',
   };
 
-  // Extract flags (iterate backwards so splicing is safe)
   for (let i = args.length - 1; i >= 0; i--) {
     if (args[i] === '--width' && args[i + 1]) {
       opts.width = +args.splice(i, 2)[1];
@@ -210,10 +79,15 @@ function parseArgs(argv) {
       args.splice(i, 1);
     } else if (args[i] === '--output-dir' && args[i + 1]) {
       opts.outputDir = args.splice(i, 2)[1];
+    } else if (args[i] === '--watermark' && args[i + 1]) {
+      opts.watermark = args.splice(i, 2)[1];
+    } else if (args[i] === '--watermark-bar' && args[i + 1]) {
+      opts.watermarkBar = args.splice(i, 2)[1];
+    } else if (args[i] === '--watermark-position' && args[i + 1]) {
+      opts.watermarkPosition = args.splice(i, 2)[1];
     }
   }
 
-  // Validate format if specified
   if (opts.format && !SUPPORTED_FORMATS.includes(opts.format)) {
     console.error(`Error: 不支持的格式 "${opts.format}"，可选: ${SUPPORTED_FORMATS.join(', ')}`);
     process.exit(1);
@@ -228,28 +102,41 @@ function printHelp() {
   console.log('  node convert.js <input.svg> [output]');
   console.log('  node convert.js --dir <folder> [options]\n');
   console.log('Options:');
-  console.log('  --format      png|jpeg|webp|avif  (default: png)');
-  console.log('  --all-formats                     Output all 4 formats at once');
-  console.log('  --output-dir  <dir>               Output directory');
-  console.log('  --width       Output width         (default: from SVG viewBox)');
-  console.log('  --height      Output height        (default: from SVG viewBox)');
-  console.log('  --density     SVG render density    (default: 150)');
-  console.log('  --quality     Output quality 1-100  (default: per-format optimal)\n');
-  console.log('Formats & default quality:');
-  console.log('  png   — lossless (no quality setting)');
-  console.log('  jpeg  — 85');
-  console.log('  webp  — 80');
-  console.log('  avif  — 50');
+  console.log('  --format             png|jpeg|webp|avif  (default: png)');
+  console.log('  --all-formats                            Output all 4 formats');
+  console.log('  --output-dir  <dir>                      Output directory');
+  console.log('  --width              Output width         (default: from SVG viewBox)');
+  console.log('  --height             Output height        (default: from SVG viewBox)');
+  console.log('  --density            SVG render density    (default: 150)');
+  console.log('  --quality            Output quality 1-100  (default: per-format optimal)');
+  console.log('  --watermark <text>   Corner watermark');
+  console.log('  --watermark-bar <text> Brand bar at bottom');
+  console.log('  --watermark-position tl|tr|bl|br          (default: br)');
+}
+
+/**
+ * Read SVG, optionally inject watermark, return content.
+ */
+function readAndWatermark(svgPath, opts) {
+  let svg = fs.readFileSync(svgPath, 'utf8');
+  if (opts.watermark || opts.watermarkBar) {
+    const { injectWatermark } = require('./lib/watermark');
+    svg = injectWatermark(svg, {
+      text: opts.watermark,
+      bar: opts.watermarkBar,
+      position: opts.watermarkPosition,
+    });
+  }
+  return svg;
 }
 
 async function main() {
   const { args, opts } = parseArgs(process.argv);
 
-  // --dir mode: convert all SVGs in a directory
+  // --dir mode
   const dirIdx = args.indexOf('--dir');
   if (dirIdx !== -1) {
     const dir = args[dirIdx + 1] || '.';
-
     if (!fs.existsSync(dir)) {
       console.error(`Error: 目录不存在: ${dir}`);
       process.exit(1);
@@ -264,20 +151,29 @@ async function main() {
     const outDir = opts.outputDir || dir;
 
     if (opts.allFormats) {
-      // Batch --all-formats
       console.log(`Converting ${svgs.length} SVG(s) to all formats...\n`);
       for (const f of svgs) {
         const svgPath = path.join(dir, f);
-        await convertAllFormats(svgPath, outDir, opts);
+        const svg = readAndWatermark(svgPath, opts);
+        const baseName = path.basename(f, '.svg');
+        const results = await convertAllFormats(svg, outDir, baseName, opts);
+        results.forEach(r => {
+          const kb = (fs.statSync(r).size / 1024).toFixed(0);
+          console.log(`  ${f} -> ${path.basename(r)} (${kb} KB)`);
+        });
       }
+      console.log(`\nDone. ${svgs.length} × 4 formats generated.`);
     } else {
       const format = opts.format || 'png';
       opts.format = format;
       console.log(`Converting ${svgs.length} SVG(s) to ${format}...\n`);
       for (const f of svgs) {
         const svgPath = path.join(dir, f);
+        const svg = readAndWatermark(svgPath, opts);
         const outputPath = path.join(outDir, f.replace(/\.svg$/i, FORMAT_EXTENSIONS[format]));
-        await convertOne(svgPath, outputPath, opts);
+        await convertOne(svg, outputPath, opts);
+        const kb = (fs.statSync(outputPath).size / 1024).toFixed(0);
+        console.log(`  ${f} -> ${path.basename(outputPath)} [${format}] (${kb} KB)`);
       }
       console.log(`\nDone. ${svgs.length} file(s) converted to ${format}.`);
     }
@@ -291,9 +187,24 @@ async function main() {
     process.exit(1);
   }
 
-  // --all-formats mode
+  if (!fs.existsSync(svgPath)) {
+    console.error(`Error: 文件不存在: ${svgPath}`);
+    process.exit(1);
+  }
+
+  const svg = readAndWatermark(svgPath, opts);
+
+  // --all-formats
   if (opts.allFormats) {
-    await convertAllFormats(svgPath, opts.outputDir, opts);
+    const baseName = path.basename(svgPath, '.svg');
+    const outDir = opts.outputDir || path.dirname(svgPath);
+    console.log(`Converting to all formats...\n`);
+    const results = await convertAllFormats(svg, outDir, baseName, opts);
+    results.forEach(r => {
+      const kb = (fs.statSync(r).size / 1024).toFixed(0);
+      console.log(`  ${path.basename(svgPath)} -> ${path.basename(r)} (${kb} KB)`);
+    });
+    console.log(`\nDone. 4 formats generated.`);
     return;
   }
 
@@ -301,7 +212,6 @@ async function main() {
   let outputPath = args[1];
 
   if (outputPath) {
-    // If --output-dir is also set, use it as the directory
     if (opts.outputDir) {
       outputPath = path.join(opts.outputDir, path.basename(outputPath));
     }
@@ -315,7 +225,9 @@ async function main() {
     outputPath = path.join(dir, baseName);
   }
 
-  await convertOne(svgPath, outputPath, opts);
+  await convertOne(svg, outputPath, opts);
+  const kb = (fs.statSync(outputPath).size / 1024).toFixed(0);
+  console.log(`  ${path.basename(svgPath)} -> ${path.basename(outputPath)} [${opts.format}] (${kb} KB)`);
 }
 
 main().catch(err => { console.error('Error:', err.message); process.exit(1); });

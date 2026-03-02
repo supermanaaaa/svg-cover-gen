@@ -1,0 +1,185 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630">
+  <defs>
+    <filter id="pencil">
+      <feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="5" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="1.5" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="rough">
+      <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="4" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="2" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <pattern id="dot-grid" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="10" cy="10" r="0.5" fill="#C8B898" opacity="0.4"/>
+    </pattern>
+  </defs>
+
+  <!-- 暖白纸质背景 -->
+  <rect width="1200" height="630" fill="#FDF6E3"/>
+  <rect width="1200" height="630" fill="url(#dot-grid)"/>
+
+  <!-- 手绘外边框 -->
+  <path d="M18,14 L1182,17 L1184,614 L16,617 Z" fill="none" stroke="#5D4037" stroke-width="2.5" filter="url(#pencil)"/>
+  <path d="M30,28 L1170,30 L1172,602 L28,604 Z" fill="none" stroke="#5D4037" stroke-width="0.8" stroke-dasharray="8,6" filter="url(#pencil)" opacity="0.4"/>
+
+  <!-- ====== 顶部标题区 ====== -->
+  <rect x="420" y="38" width="80" height="28" rx="14" fill="#E3F2FD" stroke="#1565C0" stroke-width="1.5" filter="url(#rough)"/>
+  <text x="460" y="57" text-anchor="middle" font-size="13" fill="#1565C0" font-family="'Comic Sans MS', cursive">Skill</text>
+
+  <rect x="515" y="38" width="75" height="28" rx="14" fill="#E8F5E9" stroke="#43A047" stroke-width="1.5" filter="url(#rough)"/>
+  <text x="553" y="57" text-anchor="middle" font-size="13" fill="#43A047" font-family="'Comic Sans MS', cursive">v3.0</text>
+
+  <rect x="605" y="38" width="110" height="28" rx="14" fill="#FFF3E0" stroke="#F57C00" stroke-width="1.5" filter="url(#rough)"/>
+  <text x="660" y="57" text-anchor="middle" font-size="13" fill="#F57C00" font-family="'Comic Sans MS', cursive">Open Source</text>
+
+  <rect x="730" y="38" width="100" height="28" rx="14" fill="#FCE4EC" stroke="#E91E63" stroke-width="1.5" filter="url(#rough)"/>
+  <text x="780" y="57" text-anchor="middle" font-size="13" fill="#C2185B" font-family="'Comic Sans MS', cursive">Zero Deps</text>
+
+  <!-- 主标题 -->
+  <text x="600" y="110" text-anchor="middle" font-size="42" fill="#263238" font-family="'Comic Sans MS', 'Segoe UI', cursive" font-weight="bold" filter="url(#pencil)">Content to Image</text>
+  <!-- 副标题 -->
+  <text x="600" y="142" text-anchor="middle" font-size="17" fill="#5D4037" font-family="'Comic Sans MS', cursive" filter="url(#pencil)">数据驱动的图片生成  ·  6 风格 × 6 模板  ·  博客封面 · 小红书轮播图 · 知识卡片</text>
+
+  <!-- 分隔线 -->
+  <line x1="140" y1="160" x2="1060" y2="160" stroke="#5D4037" stroke-width="1" stroke-dasharray="8,5" filter="url(#pencil)" opacity="0.5"/>
+
+  <!-- ====== 左侧：6 种风格 ====== -->
+  <text x="65" y="195" font-size="18" fill="#263238" font-family="'Comic Sans MS', cursive" font-weight="bold" filter="url(#pencil)">6 种视觉风格</text>
+
+  <!-- sketch -->
+  <rect x="55" y="208" width="135" height="50" rx="8" fill="#FDF6E3" stroke="#5D4037" stroke-width="1.5" filter="url(#pencil)"/>
+  <circle cx="80" cy="233" r="10" fill="none" stroke="#1976D2" stroke-width="1.5" filter="url(#pencil)"/>
+  <text x="80" y="237" text-anchor="middle" font-size="9" fill="#1976D2" font-family="'Comic Sans MS', cursive">✎</text>
+  <text x="100" y="229" font-size="13" fill="#263238" font-family="'Comic Sans MS', cursive" filter="url(#pencil)">Sketch</text>
+  <text x="100" y="245" font-size="10" fill="#8B949E" font-family="'Comic Sans MS', cursive">手绘素描</text>
+
+  <!-- flat -->
+  <rect x="200" y="208" width="135" height="50" rx="8" fill="#FFFFFF" stroke="#1976D2" stroke-width="1.5" filter="url(#pencil)"/>
+  <rect x="218" y="225" width="14" height="14" rx="4" fill="#1976D2"/>
+  <text x="244" y="229" font-size="13" fill="#263238" font-family="'Comic Sans MS', cursive" filter="url(#pencil)">Flat</text>
+  <text x="244" y="245" font-size="10" fill="#8B949E" font-family="'Comic Sans MS', cursive">扁平现代</text>
+
+  <!-- gradient -->
+  <rect x="55" y="266" width="135" height="50" rx="8" fill="#E8DAEF" stroke="#764BA2" stroke-width="1.5" filter="url(#pencil)"/>
+  <circle cx="80" cy="291" r="10" fill="#667EEA" opacity="0.6"/>
+  <text x="100" y="287" font-size="13" fill="#4A235A" font-family="'Comic Sans MS', cursive" filter="url(#pencil)">Gradient</text>
+  <text x="100" y="303" font-size="10" fill="#7D3C98" font-family="'Comic Sans MS', cursive">渐变玻璃</text>
+
+  <!-- dark -->
+  <rect x="200" y="266" width="135" height="50" rx="8" fill="#1A1A2E" stroke="#30363D" stroke-width="1.5" filter="url(#pencil)"/>
+  <text x="224" y="294" font-size="9" fill="#00FF41" font-family="'Consolas', monospace">$_</text>
+  <text x="250" y="287" font-size="13" fill="#00FF41" font-family="'Comic Sans MS', cursive" filter="url(#pencil)">Dark</text>
+  <text x="250" y="303" font-size="10" fill="#8B949E" font-family="'Comic Sans MS', cursive">暗色极客</text>
+
+  <!-- minimal -->
+  <rect x="55" y="324" width="135" height="50" rx="8" fill="#FFFFFF" stroke="#E0E0E0" stroke-width="1" filter="url(#pencil)"/>
+  <line x1="72" y1="345" x2="108" y2="345" stroke="#000000" stroke-width="0.8"/>
+  <circle cx="160" cy="341" r="6" fill="#FF4444"/>
+  <text x="80" y="362" font-size="13" fill="#000000" font-family="'Comic Sans MS', cursive" filter="url(#pencil)">Minimal</text>
+  <text x="145" y="362" font-size="10" fill="#999999" font-family="'Comic Sans MS', cursive">极简</text>
+
+  <!-- blueprint -->
+  <rect x="200" y="324" width="135" height="50" rx="8" fill="#0A1929" stroke="#42A5F5" stroke-width="1.5" filter="url(#pencil)"/>
+  <rect x="218" y="337" width="18" height="12" rx="0" fill="none" stroke="#FFFFFF" stroke-width="0.8"/>
+  <line x1="236" y1="343" x2="254" y2="343" stroke="#FFFFFF" stroke-width="0.6" stroke-dasharray="3,2"/>
+  <rect x="254" y="337" width="18" height="12" rx="0" fill="none" stroke="#FFFFFF" stroke-width="0.8"/>
+  <text x="248" y="366" font-size="13" fill="#42A5F5" font-family="'Comic Sans MS', cursive" filter="url(#pencil)">Blueprint</text>
+
+  <!-- ====== 中间：6 种模板 ====== -->
+  <text x="395" y="195" font-size="18" fill="#263238" font-family="'Comic Sans MS', cursive" font-weight="bold" filter="url(#pencil)">6 种内容模板</text>
+
+  <!-- cover -->
+  <rect x="385" y="210" width="175" height="42" rx="8" fill="#E3F2FD" stroke="#1565C0" stroke-width="1" filter="url(#rough)"/>
+  <text x="405" y="224" font-size="11" fill="#1565C0" font-family="'Consolas', monospace" font-weight="bold">cover</text>
+  <text x="405" y="241" font-size="11" fill="#5D4037" font-family="'Comic Sans MS', cursive">博客封面 1200×630</text>
+
+  <!-- checklist -->
+  <rect x="570" y="210" width="175" height="42" rx="8" fill="#E8F5E9" stroke="#43A047" stroke-width="1" filter="url(#rough)"/>
+  <text x="590" y="224" font-size="11" fill="#2E7D32" font-family="'Consolas', monospace" font-weight="bold">checklist</text>
+  <text x="590" y="241" font-size="11" fill="#5D4037" font-family="'Comic Sans MS', cursive">清单图 1080×1440</text>
+
+  <!-- comparison -->
+  <rect x="385" y="260" width="175" height="42" rx="8" fill="#FFF3E0" stroke="#F57C00" stroke-width="1" filter="url(#rough)"/>
+  <text x="405" y="274" font-size="11" fill="#E65100" font-family="'Consolas', monospace" font-weight="bold">comparison</text>
+  <text x="405" y="291" font-size="11" fill="#5D4037" font-family="'Comic Sans MS', cursive">对比图 1080×1440</text>
+
+  <!-- steps -->
+  <rect x="570" y="260" width="175" height="42" rx="8" fill="#F3E5F5" stroke="#8E24AA" stroke-width="1" filter="url(#rough)"/>
+  <text x="590" y="274" font-size="11" fill="#6A1B9A" font-family="'Consolas', monospace" font-weight="bold">steps</text>
+  <text x="590" y="291" font-size="11" fill="#5D4037" font-family="'Comic Sans MS', cursive">步骤图 1080×1440</text>
+
+  <!-- quote -->
+  <rect x="385" y="310" width="175" height="42" rx="8" fill="#FCE4EC" stroke="#E91E63" stroke-width="1" filter="url(#rough)"/>
+  <text x="405" y="324" font-size="11" fill="#C2185B" font-family="'Consolas', monospace" font-weight="bold">quote</text>
+  <text x="405" y="341" font-size="11" fill="#5D4037" font-family="'Comic Sans MS', cursive">金句卡 1080×1440</text>
+
+  <!-- knowledge -->
+  <rect x="570" y="310" width="175" height="42" rx="8" fill="#E0F2F1" stroke="#00897B" stroke-width="1" filter="url(#rough)"/>
+  <text x="590" y="324" font-size="11" fill="#00695C" font-family="'Consolas', monospace" font-weight="bold">knowledge</text>
+  <text x="590" y="341" font-size="11" fill="#5D4037" font-family="'Comic Sans MS', cursive">知识卡片 1080×1440</text>
+
+  <!-- 模板→轮播图说明 -->
+  <rect x="385" y="362" width="360" height="36" rx="10" fill="#FFFFFF" stroke="#1976D2" stroke-width="1.5" stroke-dasharray="6,3" filter="url(#pencil)"/>
+  <text x="565" y="385" text-anchor="middle" font-size="13" fill="#1976D2" font-family="'Comic Sans MS', cursive" filter="url(#pencil)">🎠 任意组合 → 小红书轮播图 (--carousel)</text>
+
+  <!-- ====== 右侧：核心能力 ====== -->
+  <text x="800" y="195" font-size="18" fill="#263238" font-family="'Comic Sans MS', cursive" font-weight="bold" filter="url(#pencil)">核心能力</text>
+
+  <rect x="790" y="210" width="360" height="38" rx="8" fill="#E3F2FD" stroke="#1976D2" stroke-width="1" filter="url(#rough)"/>
+  <text x="810" y="234" font-size="13" fill="#1565C0" font-family="'Comic Sans MS', cursive" filter="url(#pencil)">📝 render.js  数据 → 模板 → SVG → 图片</text>
+
+  <rect x="790" y="256" width="360" height="38" rx="8" fill="#E8F5E9" stroke="#43A047" stroke-width="1" filter="url(#rough)"/>
+  <text x="810" y="280" font-size="13" fill="#2E7D32" font-family="'Comic Sans MS', cursive" filter="url(#pencil)">🎠 carousel  多 slide 统一风格轮播图</text>
+
+  <rect x="790" y="302" width="360" height="38" rx="8" fill="#FFF3E0" stroke="#F57C00" stroke-width="1" filter="url(#rough)"/>
+  <text x="810" y="326" font-size="13" fill="#E65100" font-family="'Comic Sans MS', cursive" filter="url(#pencil)">🔤 text-layout  中文自动排版换行引擎</text>
+
+  <rect x="790" y="348" width="360" height="38" rx="8" fill="#F3E5F5" stroke="#8E24AA" stroke-width="1" filter="url(#rough)"/>
+  <text x="810" y="372" font-size="13" fill="#6A1B9A" font-family="'Comic Sans MS', cursive" filter="url(#pencil)">💧 watermark  水印 / 品牌条一键注入</text>
+
+  <rect x="790" y="394" width="360" height="38" rx="8" fill="#FFEBEE" stroke="#E53935" stroke-width="1" filter="url(#rough)"/>
+  <text x="810" y="418" font-size="13" fill="#C62828" font-family="'Comic Sans MS', cursive" filter="url(#pencil)">🖼️ convert.js  SVG → PNG/JPEG/WebP/AVIF</text>
+
+  <!-- ====== 底部：用法示例 ====== -->
+  <line x1="55" y1="450" x2="1145" y2="450" stroke="#5D4037" stroke-width="1" stroke-dasharray="8,5" filter="url(#pencil)" opacity="0.5"/>
+
+  <text x="600" y="478" text-anchor="middle" font-size="16" fill="#263238" font-family="'Comic Sans MS', cursive" font-weight="bold" filter="url(#pencil)">一行命令生成</text>
+
+  <!-- 命令示例 -->
+  <rect x="80" y="490" width="490" height="38" rx="8" fill="#161B22" stroke="#30363D" stroke-width="1"/>
+  <text x="100" y="514" font-size="12" fill="#00FF41" font-family="'Consolas', monospace">$ node render.js --template checklist --style dark --data '{...}'</text>
+
+  <rect x="590" y="490" width="530" height="38" rx="8" fill="#161B22" stroke="#30363D" stroke-width="1"/>
+  <text x="610" y="514" font-size="12" fill="#00FF41" font-family="'Consolas', monospace">$ node render.js --carousel slides.json --format png</text>
+
+  <!-- 适用场景胶囊 -->
+  <rect x="115" y="545" width="110" height="30" rx="15" fill="#E3F2FD" stroke="#1565C0" stroke-width="1.5" filter="url(#rough)"/>
+  <text x="170" y="565" text-anchor="middle" font-size="13" fill="#1565C0" font-family="'Comic Sans MS', cursive">博客封面</text>
+
+  <rect x="240" y="545" width="130" height="30" rx="15" fill="#FCE4EC" stroke="#E91E63" stroke-width="1.5" filter="url(#rough)"/>
+  <text x="305" y="565" text-anchor="middle" font-size="13" fill="#C2185B" font-family="'Comic Sans MS', cursive">小红书轮播</text>
+
+  <rect x="385" y="545" width="110" height="30" rx="15" fill="#E8F5E9" stroke="#43A047" stroke-width="1.5" filter="url(#rough)"/>
+  <text x="440" y="565" text-anchor="middle" font-size="13" fill="#2E7D32" font-family="'Comic Sans MS', cursive">知识卡片</text>
+
+  <rect x="510" y="545" width="130" height="30" rx="15" fill="#FFF3E0" stroke="#F57C00" stroke-width="1.5" filter="url(#rough)"/>
+  <text x="575" y="565" text-anchor="middle" font-size="13" fill="#E65100" font-family="'Comic Sans MS', cursive">教程步骤图</text>
+
+  <rect x="655" y="545" width="110" height="30" rx="15" fill="#F3E5F5" stroke="#8E24AA" stroke-width="1.5" filter="url(#rough)"/>
+  <text x="710" y="565" text-anchor="middle" font-size="13" fill="#6A1B9A" font-family="'Comic Sans MS', cursive">方案对比</text>
+
+  <rect x="780" y="545" width="110" height="30" rx="15" fill="#E0F2F1" stroke="#00897B" stroke-width="1.5" filter="url(#rough)"/>
+  <text x="835" y="565" text-anchor="middle" font-size="13" fill="#00695C" font-family="'Comic Sans MS', cursive">金句海报</text>
+
+  <rect x="905" y="545" width="140" height="30" rx="15" fill="#FFEBEE" stroke="#E53935" stroke-width="1.5" filter="url(#rough)"/>
+  <text x="975" y="565" text-anchor="middle" font-size="13" fill="#C62828" font-family="'Comic Sans MS', cursive">技术架构图</text>
+
+  <!-- 底部来源 -->
+  <text x="600" y="598" text-anchor="middle" font-size="12" fill="#8B949E" font-family="'Consolas', monospace" filter="url(#pencil)">github.com/supermanaaaa/content-to-image  ·  npm i sharp  ·  Zero extra dependencies</text>
+
+  <!-- 装饰星星 -->
+  <text x="42" y="52" font-size="18" fill="#F9A825" opacity="0.5" filter="url(#rough)">✦</text>
+  <text x="1152" y="52" font-size="16" fill="#1976D2" opacity="0.4" filter="url(#rough)">✦</text>
+  <text x="1140" y="448" font-size="14" fill="#43A047" opacity="0.4" filter="url(#rough)">✦</text>
+  <text x="52" y="448" font-size="12" fill="#F57C00" opacity="0.4" filter="url(#rough)">✦</text>
+  <text x="370" y="405" font-size="10" fill="#E91E63" opacity="0.3" filter="url(#rough)">✦</text>
+</svg>

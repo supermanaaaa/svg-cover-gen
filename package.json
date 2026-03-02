@@ -1,11 +1,12 @@
 {
   "name": "content-to-image",
-  "version": "2.0.0",
-  "description": "Turn text content into beautiful images — blog covers, Xiaohongshu posts, info cards. 6 styles, multi-format output.",
+  "version": "3.0.0",
+  "description": "Content-driven image generation — blog covers, Xiaohongshu posts & carousels, info cards. 6 styles × 6 templates, multi-format output.",
   "bin": {
-    "content-to-image": "./convert.js"
+    "content-to-image": "./convert.js",
+    "cti-render": "./render.js"
   },
-  "keywords": ["svg", "image", "cover", "xiaohongshu", "content", "converter", "sharp"],
+  "keywords": ["svg", "image", "cover", "xiaohongshu", "carousel", "content", "template", "converter", "sharp"],
   "license": "MIT",
   "dependencies": {
     "sharp": "^0.34.5"
