@@ -1,11 +1,11 @@
 {
-  "name": "svg-cover-gen",
-  "version": "1.1.0",
-  "description": "SVG cover image generator with 6 visual styles and multi-format output (PNG/JPEG/WebP/AVIF)",
+  "name": "content-to-image",
+  "version": "2.0.0",
+  "description": "Turn text content into beautiful images — blog covers, Xiaohongshu posts, info cards. 6 styles, multi-format output.",
   "bin": {
-    "svg-cover-gen": "./convert.js"
+    "content-to-image": "./convert.js"
   },
-  "keywords": ["svg", "cover", "image", "converter", "sharp", "blog"],
+  "keywords": ["svg", "image", "cover", "xiaohongshu", "content", "converter", "sharp"],
   "license": "MIT",
   "dependencies": {
     "sharp": "^0.34.5"

@@ -1,14 +1,14 @@
 ---
-name: svg-cover-gen
-description: "Generate SVG cover images for blog articles, product pages, and tech docs. Supports 6 visual styles (sketch, flat, gradient, dark, minimal, blueprint) and multi-format output (PNG/JPEG/WebP/AVIF). Use when user asks to: generate cover image, 生成封面图, 做一张博客封面, create blog cover, make article thumbnail."
+name: content-to-image
+description: "Turn text content into beautiful SVG images — blog covers, Xiaohongshu (小红书) graphic posts, info cards, article thumbnails. Supports 6 visual styles (sketch, flat, gradient, dark, minimal, blueprint) and multi-format output (PNG/JPEG/WebP/AVIF). Use when user asks to: generate image from content, 生成封面图, 做一张小红书图文, 内容转图片, create blog cover, make article thumbnail, 图片生成."
 allowed-tools: Bash(node *), Bash(npm *), Read, Write
 ---
 
-# SVG Cover Generator
+# Content to Image
 
 ## 用途
 
-为博客文章、产品页、技术文档生成多种视觉风格的封面图（SVG），并转换为 PNG / JPEG / WebP / AVIF 格式。
+将文字内容转化为精美的 SVG 图片——博客封面、小红书图文、信息卡片、文章缩略图，并输出为 PNG / JPEG / WebP / AVIF 格式。
 
 ## 前置依赖
 

@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 
 /**
- * SVG to multi-format image converter for blog cover images.
+ * Content to Image — SVG to multi-format image converter.
  *
  * Usage:
  *   node convert.js <input.svg> [output]       # single file
@@ -223,7 +223,7 @@ function parseArgs(argv) {
 }
 
 function printHelp() {
-  console.log('SVG Cover Converter — Multi-format output\n');
+  console.log('Content to Image — SVG multi-format converter\n');
   console.log('Usage:');
   console.log('  node convert.js <input.svg> [output]');
   console.log('  node convert.js --dir <folder> [options]\n');
